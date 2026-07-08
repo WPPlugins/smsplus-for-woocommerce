@@ -6,7 +6,7 @@ Tested up to: 6.9
 Requires PHP: 7.4
 WC requires at least: 5.0
 WC tested up to: 9.0
-Stable tag: 1.0.0
+Stable tag: 1.0.1
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -80,6 +80,9 @@ This plugin sends customer phone numbers to the [SMSPlus](https://smsplus.bg) AP
 We recommend disclosing in your store's privacy policy that customer phone numbers are shared with SMSPlus for order notification purposes.
 
 == Changelog ==
+
+= 1.0.1 =
+* Fix: Test Connection now validates the actual API response instead of only the HTTP status code, preventing false "success" results when the API URL is misconfigured
 
 = 1.0.0 =
 * Initial release

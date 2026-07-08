@@ -192,6 +192,15 @@ class SMSPlus_API {
 			);
 		}
 
-		return json_decode( wp_remote_retrieve_body( $response ), true );
+		$decoded = json_decode( wp_remote_retrieve_body( $response ), true );
+
+		if ( ! is_array( $decoded ) || ! isset( $decoded['company'] ) ) {
+			return new WP_Error(
+				'smsplus_invalid_response',
+				__( 'Unexpected response from this URL. Please verify the API URL points to your SMSPlus API.', 'smsplus-for-woocommerce' )
+			);
+		}
+
+		return $decoded;
 	}
 }
