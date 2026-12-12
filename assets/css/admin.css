@@ -1,96 +1,2467 @@
-/**
- * SMSPlus for WooCommerce - Admin Styles
+/*
+ * SMSPlus for WooCommerce admin. Everything is scoped under .ewa-smsplus-admin.
+ * Canonical V5 layout and tokens. See docs/specifications/admin-v5.md.
  */
-
-.smsplus-settings-wrap {
-    max-width: 960px;
+.ewa-smsplus-admin {
+	--ewa-accent: #262668;
+	--ewa-accent-dark: #19194f;
+	--ewa-border: #d9dce7;
+	--ewa-line: #e3e5ee;
+	--ewa-text: #222337;
+	--ewa-muted: #666b80;
+	--ewa-panel: #fff;
+	--ewa-inset: #f5f6fa;
+	--ewa-ok-bg: #edfaef;
+	--ewa-ok: #1a6b30;
+	--ewa-warn-bg: #fcf0d0;
+	--ewa-warn: #6e4b00;
+	--ewa-bad-bg: #fcf0f1;
+	--ewa-bad: #b32d2e;
+	--ewa-info-bg: #e5f0fa;
+	--ewa-info: #0a4b78;
+	--ewa-radius: 14px;
+	--ewa-gap: 16px;
+	--ewa-control-radius: 8px;
+	max-width: 1760px;
+	margin-inline: auto;
+	font: 14px/1.5 system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+	margin-block: 16px 24px;
+	color: var(--ewa-text);
 }
 
-/* Branded header */
-.smsplus-header {
-    margin: 1em 0 1.5em;
+.ewa-smsplus-admin .ewa-smsplus-header {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: 12px;
+	flex-wrap: wrap;
+	min-height: 78px;
+	padding: 16px 30px;
+	border: 1px solid var(--ewa-border);
+	border-radius: var(--ewa-radius) var(--ewa-radius) 0 0;
+	background: var(--ewa-panel);
+	color: var(--ewa-accent);
 }
 
-.smsplus-logo {
-    max-width: 200px;
-    height: auto;
-    display: block;
+.ewa-smsplus-admin .ewa-smsplus-header h2 {
+	color: inherit;
+	margin: 0;
 }
 
-.smsplus-tagline {
-    margin: 0.5em 0 0;
-    font-size: 14px;
-    color: #50575e;
+.ewa-smsplus-admin .ewa-smsplus-brand,
+.ewa-smsplus-admin .ewa-smsplus-partner a {
+	display: inline-flex;
+	align-items: center;
+	gap: 8px;
+	color: inherit;
+	text-decoration: none;
 }
 
-/* Get API Key callout */
-.smsplus-get-api-key {
-    background: #fff;
-    border: 1px solid #c3c4c7;
-    border-left: 4px solid #2271b1;
-    padding: 16px 20px;
-    margin: 0 0 1.5em;
-    border-radius: 2px;
+.ewa-smsplus-admin .ewa-smsplus-brand img,
+.ewa-smsplus-admin .ewa-smsplus-partner img {
+	display: block;
+	width: min(112px, 100%);
+	height: auto;
 }
 
-.smsplus-get-api-key h3 {
-    margin: 0 0 0.5em;
-    font-size: 15px;
+.ewa-smsplus-admin .ewa-smsplus-shell {
+	display: grid;
+	grid-template-columns: 224px minmax(0, 1fr);
+	border: 1px solid var(--ewa-border);
+	border-top: 0;
+	border-radius: 0 0 var(--ewa-radius) var(--ewa-radius);
+	background: var(--ewa-panel);
 }
 
-.smsplus-get-api-key p {
-    margin: 0 0 1em;
-    color: #50575e;
+.ewa-smsplus-admin .ewa-smsplus-sidebar {
+	padding: 24px 18px;
+	border-inline-end: 1px solid var(--ewa-line);
 }
 
-.smsplus-get-key-btn {
-    font-size: 14px;
-    padding: 6px 20px;
+.ewa-smsplus-admin .ewa-smsplus-content {
+	min-width: 0;
+	padding: 29px 32px 40px;
 }
 
-.smsplus-settings-wrap h2 {
-    margin-top: 2em;
-    padding-bottom: 0.5em;
-    border-bottom: 1px solid #c3c4c7;
+.ewa-smsplus-admin .ewa-smsplus-page-title {
+	margin: 0 0 16px;
+	color: var(--ewa-accent);
+	font-size: clamp(25px, 3vw, 30px);
+	letter-spacing: -0.035em;
+	line-height: 1.2;
 }
 
-.smsplus-placeholders-info {
-    background: #f0f0f1;
-    padding: 10px 14px;
-    border-left: 4px solid #2271b1;
-    margin: 1em 0;
+.ewa-smsplus-admin .ewa-smsplus-sidebar .ewa-smsplus-nav {
+	display: grid;
+	width: auto;
+	margin: 0 0 16px;
+	padding: 0;
 }
 
-.smsplus-placeholders-info code {
-    background: #fff;
-    padding: 2px 6px;
+.ewa-smsplus-admin .ewa-smsplus-sidebar .ewa-smsplus-nav .nav-tab {
+	box-sizing: border-box;
+	margin: 0;
 }
 
-.smsplus-toggle {
-    font-weight: 600;
+.ewa-smsplus-admin .ewa-smsplus-sidebar .nav-tab {
+	margin: 0;
+	padding: 9px 10px;
+	border: 1px solid transparent;
+	border-radius: 6px;
+	background: transparent;
+	color: var(--ewa-muted);
+	white-space: normal;
+	overflow-wrap: anywhere;
 }
 
-.smsplus-notifications-table textarea {
-    font-family:
-        -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Oxygen-Sans,
-        Ubuntu, Cantarell, "Helvetica Neue", sans-serif;
+.ewa-smsplus-admin .ewa-smsplus-sidebar .nav-tab:is(:hover, .nav-tab-active) {
+	border-color: var(--ewa-line);
+	background: #eaeaf5;
+	color: var(--ewa-accent);
 }
 
-.smsplus-test-result {
-    display: inline-block;
-    margin-left: 10px;
-    padding: 4px 8px;
-    font-weight: 600;
+.ewa-smsplus-admin .ewa-smsplus-sidebar .ewa-smsplus-count {
+	display: none;
 }
 
-.smsplus-test-result.success {
-    color: #00a32a;
+.ewa-smsplus-admin .ewa-smsplus-partners {
+	display: grid;
+	gap: 8px;
+	margin-block-start: 16px;
 }
 
-.smsplus-test-result.error {
-    color: #d63638;
+.ewa-smsplus-admin .ewa-smsplus-partner {
+	display: grid;
+	align-content: start;
+	gap: 8px;
+	border: 1px solid var(--ewa-line);
+	border-radius: var(--ewa-radius);
+	padding: 12px;
+	background: var(--ewa-inset);
 }
 
-#smsplus-test-connection {
-    vertical-align: middle;
+.ewa-smsplus-admin .ewa-smsplus-partner p {
+	margin: 0;
+}
+
+.ewa-smsplus-admin .logo--footer {
+	color: var(--ewa-accent);
+}
+
+.ewa-smsplus-admin .logo__mark {
+	font-size: 24px;
+	font-weight: 750;
+	letter-spacing: -.05em;
+	line-height: 1;
+}
+
+.ewa-smsplus-admin .logo__dot {
+	color: #56569a;
+}
+
+.ewa-smsplus-admin .logo__divider {
+	align-self: stretch;
+	border-inline-start: 1px solid var(--ewa-border);
+}
+
+.ewa-smsplus-admin .logo__sub {
+	font-size: 10px;
+	line-height: 1;
+}
+
+.ewa-smsplus-admin .button-primary {
+	border-color: var(--ewa-accent);
+	background: var(--ewa-accent);
+	color: #fff;
+}
+
+.ewa-smsplus-admin .button-primary:is(:hover, :focus) {
+	border-color: var(--ewa-accent-dark);
+	background: var(--ewa-accent-dark);
+	color: #fff;
+}
+
+.ewa-smsplus-admin .button:not(.button-primary, .ewa-smsplus-danger) {
+	border-color: #8588b3;
+	color: var(--ewa-accent);
+}
+
+.ewa-smsplus-admin .button:not(.button-primary, .ewa-smsplus-danger):is(:hover, :focus) {
+	border-color: var(--ewa-accent);
+	background: #eaeaf5;
+}
+
+.ewa-smsplus-admin :is(a, button, summary, input, select, textarea):focus-visible {
+	outline: 2px solid var(--ewa-accent);
+	outline-offset: 3px;
+}
+
+.ewa-smsplus-wizard .ewa-smsplus-content .ewa-smsplus-partners {
+	grid-template-columns: repeat(auto-fit, minmax(min(200px, 100%), 1fr));
+}
+
+.ewa-smsplus-wizard .ewa-smsplus-content > .ewa-smsplus-card {
+	padding: clamp(16px, 2.5vw, 28px);
+}
+
+.ewa-smsplus-wizard .ewa-smsplus-content > .ewa-smsplus-card > h3 {
+	margin-block: 0 12px;
+	color: var(--ewa-accent);
+	font-size: clamp(18px, 2vw, 26px);
+}
+
+.ewa-smsplus-wizard .ewa-smsplus-content > .ewa-smsplus-card > p {
+	margin-inline: 0;
+}
+
+.ewa-smsplus-wizard .ewa-smsplus-wizard-progress li {
+	padding: 6px 4px;
+}
+
+.ewa-smsplus-wizard .ewa-smsplus-wizard-progress :is(.is-done, [aria-current="step"]) {
+	color: var(--ewa-accent);
+	font-weight: 650;
+}
+
+.ewa-smsplus-wizard .ewa-smsplus-review {
+	display: grid;
+	grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+	gap: 12px;
+}
+
+.ewa-smsplus-wizard .ewa-smsplus-review dd {
+	margin: 0;
+	overflow-wrap: anywhere;
+}
+
+@media (max-width: 960px) {
+	.ewa-smsplus-admin .ewa-smsplus-shell {
+		grid-template-columns: minmax(0, 1fr);
+	}
+
+	.ewa-smsplus-admin .ewa-smsplus-sidebar {
+		border-inline-end: 0;
+		border-block-end: 1px solid var(--ewa-line);
+	}
+
+	.ewa-smsplus-admin .ewa-smsplus-sidebar .ewa-smsplus-nav {
+		display: flex;
+		margin: 0;
+	}
+
+	.ewa-smsplus-admin .ewa-smsplus-sidebar .ewa-smsplus-partners {
+		grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+		align-items: center;
+	}
+}
+
+.ewa-smsplus-admin [hidden] {
+	display: none !important;
+}
+
+/* Mode banner: one line, soft tint, plain 1px border. */
+.ewa-smsplus-admin .ewa-smsplus-mode {
+	display: flex;
+	align-items: center;
+	gap: 9px;
+	min-height: 0;
+	margin-block-end: var(--ewa-gap);
+	border: 1px solid;
+	border-radius: var(--ewa-control-radius);
+	padding: 6px 10px;
+	font-size: 12px;
+	color: var(--ewa-text);
+}
+
+.ewa-smsplus-admin .ewa-smsplus-mode[data-ewa-mode="test"] {
+	border-color: #e8d49a;
+	background: #fcf0d0;
+}
+
+.ewa-smsplus-admin .ewa-smsplus-mode[data-ewa-mode="live"] {
+	border-color: #b8e6bf;
+	background: #e2f5e6;
+}
+
+.ewa-smsplus-admin .ewa-smsplus-mode-icon {
+	flex: none;
+	color: var(--ewa-warn);
+}
+
+.ewa-smsplus-admin .ewa-smsplus-mode[data-ewa-mode="live"] .ewa-smsplus-mode-icon {
+	color: var(--ewa-ok);
+}
+
+.ewa-smsplus-admin .ewa-smsplus-mode-text {
+	flex: 1;
+	min-width: 0;
+}
+
+.ewa-smsplus-admin .ewa-smsplus-mode-text span {
+	margin-inline-start: 8px;
+	color: var(--ewa-warn);
+}
+
+.ewa-smsplus-admin .ewa-smsplus-mode[data-ewa-mode="live"] .ewa-smsplus-mode-text span {
+	color: var(--ewa-ok);
+}
+
+.ewa-smsplus-admin .ewa-smsplus-mode[data-ewa-mode="test"] .ewa-smsplus-mode-live,
+.ewa-smsplus-admin .ewa-smsplus-mode[data-ewa-mode="live"] .ewa-smsplus-mode-test {
+	display: none;
+}
+
+.ewa-smsplus-admin .ewa-smsplus-mode .ewa-smsplus-switch-label {
+	color: var(--ewa-text);
+}
+
+.ewa-smsplus-admin .ewa-smsplus-official {
+	margin: 0 0 16px;
+}
+
+/* Tabs. */
+.ewa-smsplus-admin .ewa-smsplus-nav {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 4px;
+	margin-block-end: 16px;
+}
+
+.ewa-smsplus-admin .ewa-smsplus-nav .nav-tab {
+	float: none;
+	display: inline-flex;
+	align-items: center;
+	gap: 8px;
+	margin-inline-start: 0;
+	white-space: nowrap;
+}
+
+.ewa-smsplus-admin .ewa-smsplus-count,
+.ewa-smsplus-admin .ewa-smsplus-pill {
+	display: inline-flex;
+	align-items: center;
+	border-radius: 9px;
+	background: #f0f0f1;
+	color: #3c434a;
+	padding: 0 8px;
+	font-size: 11px;
+	font-weight: 600;
+	line-height: 18px;
+	white-space: nowrap;
+}
+
+.ewa-smsplus-admin .ewa-smsplus-count {
+	background: #e4e6e8;
+}
+
+.ewa-smsplus-admin .nav-tab-active .ewa-smsplus-count {
+	background: #dbeaf6;
+	color: var(--ewa-info);
+}
+
+.ewa-smsplus-admin .ewa-smsplus-pill[data-tone="ok"] {
+	background: var(--ewa-ok-bg);
+	color: var(--ewa-ok);
+}
+
+.ewa-smsplus-admin .ewa-smsplus-pill[data-tone="warn"] {
+	background: var(--ewa-warn-bg);
+	color: var(--ewa-warn);
+}
+
+.ewa-smsplus-admin .ewa-smsplus-pill[data-tone="bad"] {
+	background: var(--ewa-bad-bg);
+	color: var(--ewa-bad);
+}
+
+.ewa-smsplus-admin .ewa-smsplus-pill[data-tone="link"] {
+	background: var(--ewa-info-bg);
+	color: var(--ewa-info);
+	text-decoration: underline;
+}
+
+/* Cards. */
+.ewa-smsplus-admin .ewa-smsplus-card {
+	margin-block-end: 16px;
+	border: 1px solid var(--ewa-line);
+	border-radius: var(--ewa-radius);
+	background: var(--ewa-inset);
+	padding: 0;
+}
+
+.ewa-smsplus-admin .ewa-smsplus-card-head {
+	display: flex;
+	align-items: center;
+	gap: 12px;
+	padding: 18px 20px 8px;
+}
+
+.ewa-smsplus-admin .ewa-smsplus-card-head h2 {
+	flex: 1;
+	margin: 0;
+	padding: 0;
+	font-size: 14px;
+	font-weight: 600;
+	line-height: 1.4;
+}
+
+.ewa-smsplus-admin .ewa-smsplus-section-title {
+	margin: 0 0 4px;
+	font-size: 14px;
+}
+
+.ewa-smsplus-admin .ewa-smsplus-spacer {
+	flex: 1;
+}
+
+.ewa-smsplus-admin .description,
+.ewa-smsplus-admin .ewa-smsplus-total {
+	color: var(--ewa-muted);
+	font-size: 12px;
+}
+
+.ewa-smsplus-admin p.description {
+	margin: 2px 0 0;
+}
+
+.ewa-smsplus-admin .ewa-smsplus-note {
+	margin: 8px 0 0;
+	color: var(--ewa-muted);
+	font-size: 12px;
+}
+
+.ewa-smsplus-admin .ewa-smsplus-footnote,
+.ewa-smsplus-admin .ewa-smsplus-empty {
+	margin: 0;
+	border-block-start: 1px solid var(--ewa-border);
+	background: var(--ewa-inset);
+	padding: 8px 16px;
+	color: var(--ewa-muted);
+	font-size: 12px;
+}
+
+.ewa-smsplus-admin .ewa-smsplus-empty {
+	background: transparent;
+	padding: 24px;
+	text-align: center;
+	font-size: 13px;
+}
+
+/* Settings rows inside cards. */
+.ewa-smsplus-admin .ewa-smsplus-setting {
+	display: flex;
+	align-items: center;
+	gap: 12px;
+	border-block-end: 1px solid var(--ewa-line);
+	padding-block: 12px;
+}
+
+.ewa-smsplus-admin .ewa-smsplus-setting:has(.ewa-smsplus-switch) {
+	align-items: flex-start;
+}
+
+.ewa-smsplus-admin .ewa-smsplus-setting-text {
+	flex: 1;
+	min-width: 0;
+}
+
+.ewa-smsplus-admin .ewa-smsplus-inline {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 8px;
+}
+
+.ewa-smsplus-admin .ewa-smsplus-label {
+	display: inline-block;
+	margin: 0;
+	padding: 0;
+	font-weight: 600;
+}
+
+/* Editor, preview, insert-field menu. */
+.ewa-smsplus-admin .ewa-smsplus-editor-bar {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: 8px;
+	margin-block-end: 4px;
+}
+
+.ewa-smsplus-admin .ewa-smsplus-message textarea {
+	box-sizing: border-box;
+	width: 100%;
+	max-width: none;
+	line-height: 1.5;
+	resize: vertical;
+}
+
+.ewa-smsplus-admin .ewa-smsplus-menuwrap {
+	position: relative;
+}
+
+.ewa-smsplus-admin .ewa-smsplus-menu {
+	position: absolute;
+	z-index: 20;
+	inset-inline-end: 0;
+	inset-block-start: 100%;
+	min-width: 250px;
+	margin-block-start: 4px;
+	border: 1px solid var(--ewa-border);
+	border-radius: var(--ewa-radius);
+	background: #fff;
+	padding: 4px;
+}
+
+.ewa-smsplus-admin .ewa-smsplus-menu button {
+	display: flex;
+	justify-content: space-between;
+	gap: 16px;
+	width: 100%;
+	border: 0;
+	border-radius: 4px;
+	background: none;
+	padding: 6px 8px;
+	color: var(--ewa-text);
+	text-align: start;
+	cursor: pointer;
+}
+
+.ewa-smsplus-admin .ewa-smsplus-menu button:hover,
+.ewa-smsplus-admin .ewa-smsplus-menu button:focus-visible {
+	background: #f0f6fc;
+}
+
+.ewa-smsplus-admin .ewa-smsplus-menu code {
+	background: none;
+	padding: 0;
+	color: var(--ewa-muted);
+	font-size: 12px;
+}
+
+.ewa-smsplus-admin .ewa-smsplus-preview-box {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 4px 8px;
+	margin-block-start: 8px;
+	border: 1px dashed #b5b8bd;
+	border-radius: 4px;
+	background: var(--ewa-inset);
+	padding: 8px 12px;
+	line-height: 1.5;
+}
+
+.ewa-smsplus-admin .ewa-smsplus-preview-label {
+	color: var(--ewa-muted);
+	font-size: 11px;
+	font-weight: 600;
+	letter-spacing: 0.04em;
+	text-transform: uppercase;
+}
+
+.ewa-smsplus-admin .ewa-smsplus-preview {
+	flex-basis: 100%;
+	order: 2;
+}
+
+.ewa-smsplus-admin .ewa-smsplus-preview-box .ewa-smsplus-pill {
+	order: 3;
+}
+
+.ewa-smsplus-admin .ewa-smsplus-result,
+.ewa-smsplus-admin .ewa-smsplus-preview {
+	white-space: pre-wrap;
+	overflow-wrap: anywhere;
+}
+
+.ewa-smsplus-admin .ewa-smsplus-result:empty {
+	margin: 0;
+}
+
+.ewa-smsplus-admin .ewa-smsplus-result[data-ewa-status="error"] {
+	color: var(--ewa-bad);
+}
+
+.ewa-smsplus-admin .ewa-smsplus-result[data-ewa-status="success"] {
+	color: var(--ewa-ok);
+}
+
+/* Notifications list. */
+.ewa-smsplus-admin .ewa-smsplus-toolbar {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 12px;
+	border-block-end: 1px solid var(--ewa-border);
+	padding: 12px 16px;
+}
+
+.ewa-smsplus-admin .ewa-smsplus-search {
+	min-width: 200px;
+}
+
+.ewa-smsplus-admin .ewa-smsplus-seg {
+	display: inline-flex;
+	overflow: hidden;
+	border: 1px solid #8c8f94;
+	border-radius: 4px;
+}
+
+.ewa-smsplus-admin .ewa-smsplus-seg button {
+	min-height: 28px;
+	border: 0;
+	border-inline-end: 1px solid var(--ewa-border);
+	background: #fff;
+	padding: 0 12px;
+	color: var(--ewa-text);
+	cursor: pointer;
+}
+
+.ewa-smsplus-admin .ewa-smsplus-seg button:last-child {
+	border-inline-end: 0;
+}
+
+.ewa-smsplus-admin .ewa-smsplus-seg button[aria-pressed="true"] {
+	background: var(--ewa-accent);
+	color: #fff;
+	font-weight: 600;
+}
+
+.ewa-smsplus-admin .ewa-smsplus-group {
+	display: flex;
+	justify-content: space-between;
+	border-block-end: 1px solid var(--ewa-border);
+	background: var(--ewa-inset);
+	padding: 6px 16px;
+	color: var(--ewa-muted);
+	font-size: 12px;
+	font-weight: 600;
+	letter-spacing: 0.04em;
+	text-transform: uppercase;
+}
+
+.ewa-smsplus-admin .ewa-smsplus-item {
+	border-block-end: 1px solid var(--ewa-line);
+}
+
+.ewa-smsplus-admin .ewa-smsplus-item:last-child {
+	border-block-end: 0;
+}
+
+.ewa-smsplus-admin .ewa-smsplus-line {
+	display: grid;
+	grid-template-columns: 36px minmax(150px, 230px) minmax(0, 1fr) 64px 92px;
+	align-items: center;
+	gap: 12px;
+	min-height: 44px;
+	padding: 0 16px;
+}
+
+.ewa-smsplus-admin .ewa-smsplus-name {
+	display: flex;
+	align-items: center;
+	gap: 8px;
+	min-width: 0;
+	font-weight: 600;
+}
+
+.ewa-smsplus-admin .ewa-smsplus-name-text,
+.ewa-smsplus-admin .ewa-smsplus-line-preview {
+	overflow: hidden;
+	text-overflow: ellipsis;
+	white-space: nowrap;
+}
+
+.ewa-smsplus-admin .ewa-smsplus-line-preview {
+	color: var(--ewa-muted);
+}
+
+.ewa-smsplus-admin .ewa-smsplus-item.is-off .ewa-smsplus-name-text,
+.ewa-smsplus-admin .ewa-smsplus-item.is-off .ewa-smsplus-line-preview {
+	opacity: 0.75;
+}
+
+.ewa-smsplus-admin .ewa-smsplus-item.is-open {
+	background: #fbfcfc;
+}
+
+.ewa-smsplus-admin .ewa-smsplus-item.is-open .ewa-smsplus-line {
+	background: #fff;
+}
+
+.ewa-smsplus-admin .ewa-smsplus-panel {
+	border-block-start: 1px solid var(--ewa-line);
+	background: var(--ewa-inset);
+	padding: 12px 16px 16px 64px;
+}
+
+.ewa-smsplus-admin .ewa-smsplus-panel-actions {
+	margin-block-start: 8px;
+	text-align: end;
+}
+
+.ewa-smsplus-admin .ewa-smsplus-tip {
+	position: relative;
+	display: inline-flex;
+}
+
+.ewa-smsplus-admin .ewa-smsplus-tip-icon {
+	display: inline-grid;
+	place-items: center;
+	width: 16px;
+	height: 16px;
+	border-radius: 50%;
+	background: var(--ewa-info-bg);
+	color: var(--ewa-info);
+	font-size: 11px;
+	font-style: normal;
+	font-weight: 600;
+	line-height: 1;
+	cursor: help;
+}
+
+.ewa-smsplus-admin .ewa-smsplus-tip-text {
+	position: absolute;
+	z-index: 30;
+	inset-inline-start: -8px;
+	inset-block-start: 100%;
+	display: none;
+	width: 280px;
+	margin-block-start: 4px;
+	border-radius: 4px;
+	background: #1d2327;
+	padding: 8px 12px;
+	color: #fff;
+	font-size: 12px;
+	font-weight: 400;
+	white-space: normal;
+}
+
+.ewa-smsplus-admin .ewa-smsplus-tip:hover .ewa-smsplus-tip-text,
+.ewa-smsplus-admin .ewa-smsplus-tip:focus-within .ewa-smsplus-tip-text {
+	display: block;
+}
+
+/* Advanced. */
+.ewa-smsplus-admin .ewa-smsplus-advanced-card .form-table {
+	margin: 0;
+}
+
+.ewa-smsplus-admin .ewa-smsplus-advanced-card .form-table :is(th, td) {
+	border-block-end: 1px solid var(--ewa-line);
+	padding: 16px;
+}
+
+.ewa-smsplus-admin .ewa-smsplus-advanced-card .form-table th {
+	width: 200px;
+	padding-inline-end: 24px;
+}
+
+.ewa-smsplus-admin .form-table input:not([type="checkbox"]),
+.ewa-smsplus-admin .form-table select,
+.ewa-smsplus-admin .form-table textarea {
+	max-width: 100%;
+}
+
+.ewa-smsplus-admin .form-table tr[hidden] {
+	display: none;
+}
+
+.ewa-smsplus-admin .form-table fieldset label {
+	display: inline-flex;
+	align-items: center;
+	gap: 8px;
+}
+
+.ewa-smsplus-admin .ewa-smsplus-switch-list {
+	display: grid;
+	grid-template-columns: repeat(3, minmax(0, 1fr));
+	gap: 8px;
+	margin: 0 0 8px;
+	padding: 0;
+	list-style: none;
+}
+
+.ewa-smsplus-admin .ewa-smsplus-switch-list li {
+	display: flex;
+	align-items: center;
+	gap: 8px;
+	min-height: 32px;
+	margin: 0;
+	border: 1px solid var(--ewa-border);
+	border-radius: 4px;
+	background: #fff;
+	padding: 4px 8px;
+}
+
+.ewa-smsplus-admin .ewa-smsplus-switch-list li.is-locked {
+	background: var(--ewa-inset);
+}
+
+.ewa-smsplus-admin .ewa-smsplus-switch-list .ewa-smsplus-switch {
+	flex: 1;
+	min-width: 0;
+}
+
+.ewa-smsplus-admin .ewa-smsplus-switch-list .ewa-smsplus-switch-label {
+	overflow: hidden;
+	font-weight: 400;
+	text-overflow: ellipsis;
+	white-space: nowrap;
+}
+
+.ewa-smsplus-admin .ewa-smsplus-lock {
+	flex: none;
+	color: var(--ewa-muted);
+}
+
+.ewa-smsplus-admin .ewa-smsplus-disclosure > summary,
+.ewa-smsplus-admin .ewa-smsplus-advanced > summary {
+	display: flex;
+	align-items: center;
+	gap: 8px;
+	padding: 12px 16px;
+	font-weight: 600;
+	list-style: none;
+	cursor: pointer;
+}
+
+.ewa-smsplus-admin .ewa-smsplus-disclosure > summary::-webkit-details-marker,
+.ewa-smsplus-admin .ewa-smsplus-advanced > summary::-webkit-details-marker {
+	display: none;
+}
+
+.ewa-smsplus-admin .ewa-smsplus-disclosure > summary::before,
+.ewa-smsplus-admin .ewa-smsplus-advanced > summary::before {
+	content: "";
+	width: 6px;
+	height: 6px;
+	border-inline-end: 2px solid var(--ewa-muted);
+	border-block-end: 2px solid var(--ewa-muted);
+	transform: rotate(-45deg);
+	transition: transform 150ms ease;
+}
+
+.ewa-smsplus-admin .ewa-smsplus-disclosure[open] > summary::before,
+.ewa-smsplus-admin .ewa-smsplus-advanced[open] > summary::before {
+	transform: rotate(45deg);
+}
+
+.ewa-smsplus-admin .ewa-smsplus-advanced {
+	padding: 0 16px 16px;
+}
+
+.ewa-smsplus-admin .ewa-smsplus-advanced > summary {
+	padding-inline: 0;
+}
+
+/* Connections. */
+.ewa-smsplus-admin .ewa-smsplus-body {
+	padding: 16px;
+}
+
+.ewa-smsplus-admin .ewa-smsplus-card > .form-table {
+	margin: 0;
+}
+
+.ewa-smsplus-admin .ewa-smsplus-card > .form-table :is(th, td) {
+	padding: 12px 16px;
+}
+
+.ewa-smsplus-admin .ewa-smsplus-test {
+	border-block-start: 1px solid var(--ewa-border);
+	padding: 12px 16px 16px;
+}
+
+.ewa-smsplus-admin .ewa-smsplus-test h3 {
+	margin: 0 0 4px;
+	font-size: 13px;
+}
+
+.ewa-smsplus-admin .ewa-smsplus-courier-grid {
+	display: grid;
+	grid-template-columns: repeat(auto-fit, minmax(min(158px, 100%), 1fr));
+	gap: 16px;
+	margin-block-start: 8px;
+	margin-block-end: 16px;
+}
+
+.ewa-smsplus-admin .ewa-smsplus-courier {
+	margin: 0;
+}
+
+.ewa-smsplus-admin .ewa-smsplus-courier-head {
+	display: grid;
+	grid-template-columns: minmax(0, 1fr) auto;
+	align-items: center;
+	align-content: start;
+	gap: 8px;
+	padding: 12px;
+}
+
+.ewa-smsplus-admin .ewa-smsplus-courier-head h3 {
+	grid-column: 1 / -1;
+	margin: 0;
+	font-size: 14px;
+}
+
+.ewa-smsplus-admin .ewa-smsplus-courier-fields {
+	border-block-start: 1px solid var(--ewa-border);
+	border-radius: 0 0 var(--ewa-radius) var(--ewa-radius);
+	background: var(--ewa-inset);
+	padding: 0 8px 8px;
+}
+
+.ewa-smsplus-admin .ewa-smsplus-courier-fields .form-table {
+	margin: 0;
+}
+
+.ewa-smsplus-admin .ewa-smsplus-courier-fields .form-table :is(th, td) {
+	display: block;
+	width: auto;
+	padding: 8px;
+}
+
+.ewa-smsplus-admin .ewa-smsplus-courier-fields .form-table th {
+	padding-block-end: 0;
+}
+
+.ewa-smsplus-admin .ewa-smsplus-courier-fields .form-table :is(input:not([type="checkbox"]), select) {
+	width: 100%;
+}
+
+.ewa-smsplus-admin .ewa-smsplus-courier-head .ewa-smsplus-spacer {
+	display: none;
+}
+
+.ewa-smsplus-admin .ewa-smsplus-courier-head .button {
+	grid-column: 1 / -1;
+	justify-self: start;
+}
+
+.ewa-smsplus-admin dialog.ewa-smsplus-courier-fields:not(.is-dialog) {
+	position: static;
+	width: auto;
+	border: 0;
+}
+
+.ewa-smsplus-admin dialog.ewa-smsplus-courier-fields.is-dialog {
+	box-sizing: border-box;
+	width: min(560px, calc(100vw - 32px));
+	max-height: 85vh;
+	margin: auto;
+	padding: 24px;
+	border: 1px solid var(--ewa-border);
+	border-radius: var(--ewa-radius);
+	background: var(--ewa-panel);
+	color: var(--ewa-text);
+}
+
+.ewa-smsplus-admin dialog.ewa-smsplus-courier-fields::backdrop {
+	background: rgb(34 35 55 / 45%);
+}
+
+.ewa-smsplus-admin .ewa-smsplus-dialog-actions {
+	display: none;
+}
+
+.ewa-smsplus-admin .is-dialog .ewa-smsplus-dialog-actions {
+	display: flex;
+	justify-content: flex-end;
+	gap: 8px;
+}
+
+.ewa-smsplus-admin .ewa-smsplus-inputs {
+	display: grid;
+	gap: 12px;
+	max-width: 560px;
+	margin-block: 12px;
+}
+
+.ewa-smsplus-admin .ewa-smsplus-inputs label {
+	display: block;
+	font-weight: 600;
+}
+
+.ewa-smsplus-admin .ewa-smsplus-inputs :is(input, textarea) {
+	box-sizing: border-box;
+	display: block;
+	width: 100%;
+	margin-block-start: 4px;
+	font-weight: 400;
+}
+
+.ewa-smsplus-admin .ewa-smsplus-advanced .ewa-smsplus-inputs {
+	max-width: 240px;
+}
+
+/* Contextual help icon used by native WooCommerce rows. */
+.ewa-smsplus-admin .ewa-smsplus-help {
+	position: relative;
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	width: 14px;
+	height: 14px;
+	margin-inline-start: 4px;
+	border: 1px solid #646970;
+	border-radius: 50%;
+	color: var(--ewa-muted);
+	font-size: 10px;
+	font-weight: 600;
+	line-height: 1;
+	cursor: help;
+}
+
+.ewa-smsplus-admin .ewa-smsplus-help:focus-visible {
+	outline: 2px solid var(--ewa-accent);
+	outline-offset: 3px;
+}
+
+.ewa-smsplus-admin .ewa-smsplus-help-text {
+	position: absolute;
+	z-index: 20;
+	inset-block-start: calc(100% + 8px);
+	inset-inline-start: 0;
+	width: min(280px, 70vw);
+	border-radius: 4px;
+	background: #1d2327;
+	padding: 8px 12px;
+	color: #fff;
+	font-size: 12px;
+	font-weight: 400;
+	line-height: 1.5;
+	visibility: hidden;
+	opacity: 0;
+}
+
+.ewa-smsplus-admin .ewa-smsplus-help:hover .ewa-smsplus-help-text,
+.ewa-smsplus-admin .ewa-smsplus-help:focus .ewa-smsplus-help-text {
+	visibility: visible;
+	opacity: 1;
+}
+
+/* Dashboard. */
+.ewa-smsplus-admin .ewa-smsplus-pause {
+	margin: 0 0 16px;
+}
+
+.ewa-smsplus-admin .ewa-smsplus-kpis {
+	display: grid;
+	grid-template-columns: repeat(4, minmax(0, 1fr));
+	gap: 12px;
+	margin: 0 0 16px;
+}
+
+.ewa-smsplus-admin .ewa-smsplus-kpi {
+	border: 1px solid var(--ewa-border);
+	border-radius: var(--ewa-radius);
+	background: var(--ewa-panel);
+	padding: 12px 14px;
+}
+
+.ewa-smsplus-admin .ewa-smsplus-kpi dt {
+	display: flex;
+	align-items: center;
+	gap: 6px;
+	color: var(--ewa-muted);
+	font-size: 12px;
+	font-weight: 500;
+}
+
+.ewa-smsplus-admin .ewa-smsplus-kpi dd {
+	margin: 2px 0 0;
+	font-size: 24px;
+	font-weight: 600;
+	line-height: 1.2;
+	font-variant-numeric: tabular-nums;
+}
+
+.ewa-smsplus-admin .ewa-smsplus-kpi .ewa-smsplus-kpi-note {
+	margin: 0;
+	color: var(--ewa-muted);
+	font-size: 12px;
+	font-weight: 400;
+	line-height: 1.4;
+}
+
+/* Series colors shared by dots, bars and the daily chart. */
+.ewa-smsplus-admin [data-series="delivered"] {
+	--ewa-series: #1a7f37;
+}
+
+.ewa-smsplus-admin [data-series="awaiting"] {
+	--ewa-series: #2271b1;
+}
+
+.ewa-smsplus-admin [data-series="failed"] {
+	--ewa-series: #b32d2e;
+}
+
+.ewa-smsplus-admin [data-series="skipped"] {
+	--ewa-series: #8c8f94;
+}
+
+.ewa-smsplus-admin [data-series="test"] {
+	--ewa-series: #b07d00;
+}
+
+.ewa-smsplus-admin [data-series="parts"] {
+	--ewa-series: #8a2be2;
+}
+
+.ewa-smsplus-admin .ewa-smsplus-dot {
+	display: inline-block;
+	flex: none;
+	width: 8px;
+	height: 8px;
+	border-radius: 50%;
+	background: var(--ewa-series, #8c8f94);
+}
+
+.ewa-smsplus-admin rect[data-series] {
+	fill: var(--ewa-series);
+}
+
+/* Period bar. */
+.ewa-smsplus-admin .ewa-smsplus-top {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 12px;
+	margin-block-end: 12px;
+}
+
+.ewa-smsplus-admin .ewa-smsplus-top-title {
+	flex: 1;
+	margin: 0;
+}
+
+.ewa-smsplus-admin .ewa-smsplus-muted,
+.ewa-smsplus-admin .ewa-smsplus-sub {
+	color: var(--ewa-muted);
+}
+
+.ewa-smsplus-admin .ewa-smsplus-period a {
+	display: inline-flex;
+	align-items: center;
+	min-height: 28px;
+	border-inline-end: 1px solid var(--ewa-border);
+	background: #fff;
+	padding: 0 12px;
+	color: var(--ewa-text);
+	text-decoration: none;
+}
+
+.ewa-smsplus-admin .ewa-smsplus-period a:last-child {
+	border-inline-end: 0;
+}
+
+.ewa-smsplus-admin .ewa-smsplus-period a[aria-current] {
+	background: var(--ewa-accent);
+	color: #fff;
+	font-weight: 600;
+}
+
+.ewa-smsplus-admin .ewa-smsplus-top .ewa-smsplus-actions {
+	flex: 1 1 320px;
+	justify-content: flex-end;
+	min-width: 0;
+	margin-block-end: 0;
+}
+
+/* Charts. */
+.ewa-smsplus-admin .ewa-smsplus-charts {
+	display: grid;
+	grid-template-columns: minmax(0, 7fr) minmax(0, 4fr);
+	gap: 16px;
+}
+
+.ewa-smsplus-admin .ewa-smsplus-card-body {
+	padding: 10px 20px 20px;
+}
+
+.ewa-smsplus-admin .ewa-smsplus-chart text {
+	fill: var(--ewa-muted);
+	font-size: 11px;
+}
+
+.ewa-smsplus-admin .ewa-smsplus-chart line {
+	stroke: var(--ewa-line);
+}
+
+.ewa-smsplus-admin .ewa-smsplus-chart line[data-base] {
+	stroke: #c3c4c7;
+}
+
+.ewa-smsplus-admin .ewa-smsplus-legend {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 4px 16px;
+	margin: 8px 0 0;
+	padding: 0;
+	color: var(--ewa-muted);
+	font-size: 12px;
+	list-style: none;
+}
+
+.ewa-smsplus-admin .ewa-smsplus-legend li {
+	display: inline-flex;
+	align-items: center;
+	gap: 6px;
+	margin: 0;
+}
+
+.ewa-smsplus-admin .ewa-smsplus-hbars {
+	margin: 0;
+	padding: 0;
+	list-style: none;
+}
+
+.ewa-smsplus-admin .ewa-smsplus-hbars li {
+	display: grid;
+	grid-template-columns: minmax(0, 1fr) auto;
+	align-items: center;
+	gap: 4px 8px;
+	margin: 0 0 10px;
+}
+
+.ewa-smsplus-admin .ewa-smsplus-hbar-count {
+	font-weight: 600;
+	text-align: end;
+}
+
+.ewa-smsplus-admin .ewa-smsplus-track {
+	grid-column: 1 / -1;
+	height: 8px;
+	overflow: hidden;
+	border-radius: 4px;
+	background: #f0f0f1;
+}
+
+.ewa-smsplus-admin .ewa-smsplus-fill {
+	display: block;
+	height: 100%;
+	border-radius: 4px;
+	background: var(--ewa-series, #2271b1);
+}
+
+/* History table. */
+.ewa-smsplus-admin .ewa-smsplus-history {
+	width: 100%;
+	border-collapse: collapse;
+}
+
+.ewa-smsplus-admin .ewa-smsplus-history th,
+.ewa-smsplus-admin .ewa-smsplus-history td {
+	border-block-end: 1px solid var(--ewa-line);
+	padding: 10px 12px;
+	text-align: start;
+	vertical-align: top;
+}
+
+.ewa-smsplus-admin .ewa-smsplus-history th {
+	background: var(--ewa-inset);
+	color: var(--ewa-muted);
+	font-size: 12px;
+	font-weight: 600;
+}
+
+.ewa-smsplus-admin .ewa-smsplus-history .ewa-smsplus-num {
+	text-align: end;
+}
+
+.ewa-smsplus-admin .ewa-smsplus-sub {
+	display: block;
+	margin-block-start: 2px;
+	font-size: 12px;
+	font-weight: 400;
+}
+
+.ewa-smsplus-admin .ewa-smsplus-pill-status {
+	display: inline-flex;
+	align-items: center;
+	gap: 6px;
+	border-radius: 10px;
+	background: #f0f0f1;
+	color: #3c434a;
+	padding: 0 8px;
+	font-size: 12px;
+	font-weight: 600;
+	line-height: 20px;
+	white-space: nowrap;
+}
+
+.ewa-smsplus-admin .ewa-smsplus-pill-status svg {
+	width: 12px;
+	height: 12px;
+	fill: none;
+	stroke: currentcolor;
+	stroke-width: 1.6;
+}
+
+.ewa-smsplus-admin .ewa-smsplus-pill-status[data-group="del"] {
+	background: var(--ewa-ok-bg);
+	color: var(--ewa-ok);
+}
+
+.ewa-smsplus-admin .ewa-smsplus-pill-status[data-group="sent"] {
+	background: var(--ewa-info-bg);
+	color: var(--ewa-info);
+}
+
+.ewa-smsplus-admin .ewa-smsplus-pill-status[data-group="fail"] {
+	background: var(--ewa-bad-bg);
+	color: var(--ewa-bad);
+}
+
+.ewa-smsplus-admin .ewa-smsplus-pill-status[data-group="test"],
+.ewa-smsplus-admin .ewa-smsplus-pill-status[data-group="warn"] {
+	background: var(--ewa-warn-bg);
+	color: var(--ewa-warn);
+}
+
+.ewa-smsplus-admin .ewa-smsplus-text summary {
+	color: var(--ewa-accent);
+	font-weight: 500;
+	cursor: pointer;
+}
+
+.ewa-smsplus-admin .ewa-smsplus-sms {
+	max-width: 520px;
+	margin: 6px 0 0;
+	border: 1px solid var(--ewa-border);
+	border-radius: var(--ewa-radius);
+	background: #fff;
+	padding: 8px 12px;
+	overflow-wrap: anywhere;
+	white-space: pre-wrap;
+}
+
+/* Status guide. */
+.ewa-smsplus-admin .ewa-smsplus-guide {
+	display: grid;
+	grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+	gap: 12px 24px;
+	margin: 0;
+}
+
+.ewa-smsplus-admin .ewa-smsplus-guide > div {
+	display: flex;
+	align-items: flex-start;
+	gap: 10px;
+}
+
+.ewa-smsplus-admin .ewa-smsplus-guide dt {
+	flex: none;
+}
+
+.ewa-smsplus-admin .ewa-smsplus-guide dd {
+	margin: 0;
+	color: var(--ewa-muted);
+}
+
+.ewa-smsplus-admin .ewa-smsplus-actions {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: flex-start;
+	gap: 8px 16px;
+	margin-block-end: 16px;
+}
+
+.ewa-smsplus-admin .ewa-smsplus-actions > [data-ewa-action] {
+	display: flex;
+	flex-direction: column;
+	align-items: flex-start;
+	gap: 4px;
+}
+
+.ewa-smsplus-admin .ewa-smsplus-actions .ewa-smsplus-result {
+	margin: 0;
+}
+
+.ewa-smsplus-admin .ewa-smsplus-card > h2:not(.screen-reader-text) {
+	margin: 0;
+	border-block-end: 1px solid var(--ewa-border);
+	padding: 12px 16px;
+	font-size: 14px;
+}
+
+.ewa-smsplus-admin .ewa-smsplus-card > p.description {
+	margin: 0;
+	padding: 8px 16px 0;
+}
+
+.ewa-smsplus-admin .ewa-smsplus-card > p:not([class]) {
+	margin: 0;
+	padding: 8px 16px;
+	color: var(--ewa-muted);
+}
+
+.ewa-smsplus-admin .ewa-smsplus-table-wrap {
+	overflow-x: auto;
+}
+
+.ewa-smsplus-admin .ewa-smsplus-table {
+	min-width: 680px;
+	border: 0;
+}
+
+.ewa-smsplus-admin .ewa-smsplus-table th {
+	border-block-end: 1px solid var(--ewa-border);
+	background: var(--ewa-inset);
+	padding: 6px 16px;
+	color: var(--ewa-muted);
+	font-size: 12px;
+	font-weight: 600;
+}
+
+.ewa-smsplus-admin .ewa-smsplus-table td {
+	height: 36px;
+	padding: 6px 16px;
+	vertical-align: middle;
+}
+
+.ewa-smsplus-admin .ewa-smsplus-table details summary {
+	cursor: pointer;
+}
+
+.ewa-smsplus-admin .ewa-smsplus-table details p {
+	margin: 4px 0 0;
+	overflow-wrap: anywhere;
+}
+
+.ewa-smsplus-admin .ewa-smsplus-filters {
+	align-items: flex-end;
+}
+
+.ewa-smsplus-admin .ewa-smsplus-history-head {
+	display: grid;
+	grid-template-columns: minmax(0, 1fr) auto;
+}
+
+.ewa-smsplus-admin .ewa-smsplus-history-head > .ewa-smsplus-actions {
+	grid-column: 1 / -1;
+	margin: 0;
+}
+
+.ewa-smsplus-admin .ewa-smsplus-filter {
+	display: grid;
+	gap: 2px;
+	font-size: 12px;
+	font-weight: 600;
+}
+
+.ewa-smsplus-admin .ewa-smsplus-filter-order {
+	width: 120px;
+}
+
+.ewa-smsplus-admin .ewa-smsplus-pagination {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 8px;
+	border-block-start: 1px solid var(--ewa-border);
+	padding: 12px 16px;
+}
+
+/* Switches: the native checkbox stays for posting and accessibility, drawn as a track and a thumb. */
+.ewa-smsplus-admin .ewa-smsplus-switch {
+	display: inline-flex;
+	align-items: center;
+	gap: 8px;
+	min-height: 28px;
+	cursor: pointer;
+}
+
+.ewa-smsplus-admin .ewa-smsplus-switch-label {
+	font-weight: 600;
+}
+
+.ewa-smsplus-admin input[type="checkbox"][role="switch"] {
+	-webkit-appearance: none;
+	appearance: none;
+	position: relative;
+	display: inline-block;
+	flex: none;
+	box-sizing: border-box;
+	width: 36px;
+	min-width: 36px;
+	height: 20px;
+	margin: 0;
+	border: 1px solid #50575e;
+	border-radius: 10px;
+	background: #787c82;
+	box-shadow: none;
+	cursor: pointer;
+	vertical-align: middle;
+	transition: background-color 150ms ease, border-color 150ms ease;
+}
+
+.ewa-smsplus-admin input[type="checkbox"][role="switch"]::before {
+	content: "";
+	position: absolute;
+	inset-block-start: 2px;
+	inset-inline-start: 2px;
+	float: none;
+	box-sizing: border-box;
+	width: 14px;
+	height: 14px;
+	margin: 0;
+	border-radius: 50%;
+	background: #fff;
+	transition: transform 150ms ease;
+}
+
+.ewa-smsplus-admin input[type="checkbox"][role="switch"]:checked {
+	border-color: var(--ewa-accent-dark);
+	background: var(--ewa-accent);
+}
+
+.ewa-smsplus-admin input[type="checkbox"][role="switch"]:checked::before {
+	content: "";
+	margin: 0;
+	transform: translateX(16px);
+}
+
+[dir="rtl"] .ewa-smsplus-admin input[type="checkbox"][role="switch"]:checked::before {
+	transform: translateX(-16px);
+}
+
+.ewa-smsplus-admin input[type="checkbox"][role="switch"]:focus {
+	box-shadow: none;
+	outline: 0;
+}
+
+/* Focus rings are the only box-shadows in this stylesheet. */
+.ewa-smsplus-admin input[type="checkbox"][role="switch"]:focus-visible {
+	box-shadow: 0 0 0 2px #fff, 0 0 0 4px var(--ewa-accent);
+	outline: 2px solid transparent;
+	outline-offset: 2px;
+}
+
+.ewa-smsplus-admin input[type="checkbox"][role="switch"]:disabled {
+	opacity: 0.55;
+	cursor: not-allowed;
+}
+
+.ewa-smsplus-admin .ewa-smsplus-switch:has(input:disabled) {
+	cursor: not-allowed;
+}
+
+/* Buttons. */
+.ewa-smsplus-admin .button {
+	box-sizing: border-box;
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	gap: 5px;
+	min-height: 32px;
+	padding-block: 4px;
+	line-height: 1.35;
+	text-align: center;
+}
+
+.ewa-smsplus-admin .button.button-small {
+	min-height: 26px;
+}
+
+.ewa-smsplus-admin .button:focus-visible,
+.ewa-smsplus-admin :is(a, summary, input, select, textarea):focus-visible,
+.ewa-smsplus-admin .ewa-smsplus-seg button:focus-visible,
+.ewa-smsplus-admin .ewa-smsplus-tip-icon:focus-visible {
+	box-shadow: 0 0 0 1px #fff, 0 0 0 3px var(--ewa-accent);
+	outline: 2px solid transparent;
+}
+
+.ewa-smsplus-admin .button.ewa-smsplus-danger {
+	border-color: var(--ewa-bad);
+	color: var(--ewa-bad);
+}
+
+.ewa-smsplus-admin .button.ewa-smsplus-danger:hover,
+.ewa-smsplus-admin .button.ewa-smsplus-danger:focus {
+	border-color: #8a2424;
+	background: var(--ewa-bad-bg);
+	color: #8a2424;
+}
+
+/* Sticky save bar: 1px top border, no shadow. */
+.ewa-smsplus-admin .ewa-smsplus-savebar {
+	position: sticky;
+	inset-block-end: 0;
+	z-index: 50;
+	display: flex;
+	align-items: center;
+	justify-content: flex-end;
+	gap: 16px;
+	margin: 16px 0 0;
+	border-block-start: 1px solid var(--ewa-border);
+	background: #fff;
+	padding: 12px 16px;
+}
+
+.ewa-smsplus-admin .ewa-smsplus-dirty {
+	display: none;
+	align-items: center;
+	gap: 8px;
+	color: var(--ewa-warn);
+	font-weight: 600;
+}
+
+.ewa-smsplus-admin .ewa-smsplus-savebar.is-dirty .ewa-smsplus-dirty {
+	display: inline-flex;
+}
+
+.ewa-smsplus-admin .ewa-smsplus-dirty-dot {
+	width: 8px;
+	height: 8px;
+	border-radius: 50%;
+	background: #996800;
+}
+
+@media (max-width: 900px) {
+	.ewa-smsplus-admin .ewa-smsplus-kpis {
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+	}
+
+	.ewa-smsplus-admin .ewa-smsplus-charts {
+		grid-template-columns: 1fr;
+	}
+
+	.ewa-smsplus-admin .ewa-smsplus-line {
+		grid-template-columns: 36px minmax(0, 1fr) 60px 88px;
+	}
+
+	.ewa-smsplus-admin .ewa-smsplus-line-preview {
+		display: none;
+	}
+
+	.ewa-smsplus-admin .ewa-smsplus-panel {
+		padding-inline-start: 16px;
+	}
+}
+
+@media (max-width: 782px) {
+	.ewa-smsplus-admin .ewa-smsplus-courier-grid {
+		grid-template-columns: 1fr;
+	}
+
+	.ewa-smsplus-admin .ewa-smsplus-switch-list {
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+	}
+
+	.ewa-smsplus-admin .ewa-smsplus-mode {
+		flex-wrap: wrap;
+	}
+
+	.ewa-smsplus-admin .ewa-smsplus-advanced-card .form-table :is(th, td) {
+		display: block;
+		width: auto;
+	}
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.ewa-smsplus-admin *,
+	.ewa-smsplus-admin *::before {
+		transition: none !important;
+	}
+}
+
+@media (forced-colors: active) {
+	.ewa-smsplus-admin input[type="checkbox"][role="switch"] {
+		border: 2px solid ButtonText;
+		background: Canvas;
+		forced-color-adjust: none;
+	}
+
+	.ewa-smsplus-admin input[type="checkbox"][role="switch"]::before {
+		background: ButtonText;
+	}
+
+	.ewa-smsplus-admin input[type="checkbox"][role="switch"]:checked {
+		border-color: Highlight;
+		background: Highlight;
+	}
+
+	.ewa-smsplus-admin input[type="checkbox"][role="switch"]:checked::before {
+		background: HighlightText;
+	}
+
+	.ewa-smsplus-admin input[type="checkbox"][role="switch"]:focus-visible {
+		box-shadow: none;
+		outline: 2px solid Highlight;
+		outline-offset: 3px;
+	}
+
+	.ewa-smsplus-admin input[type="checkbox"][role="switch"]:disabled {
+		border-color: GrayText;
+		opacity: 1;
+	}
+
+	.ewa-smsplus-admin input[type="checkbox"][role="switch"]:disabled::before {
+		background: GrayText;
+	}
+}
+
+/* Setup steps bar: six links above the section tabs. */
+.ewa-smsplus-admin .ewa-smsplus-setup {
+	margin-block-end: 16px;
+	border: 1px solid var(--ewa-border);
+	border-radius: var(--ewa-radius);
+	background: var(--ewa-panel);
+	padding: 14px 16px;
+}
+
+.ewa-smsplus-admin .ewa-smsplus-setup > h2 {
+	margin: 0 0 10px;
+	padding: 0;
+	font-size: 14px;
+	line-height: 1.4;
+}
+
+.ewa-smsplus-admin .ewa-smsplus-muted {
+	color: var(--ewa-muted);
+	font-weight: 400;
+}
+
+.ewa-smsplus-admin .ewa-smsplus-setup.is-complete {
+	padding-block: 10px;
+}
+
+.ewa-smsplus-admin .ewa-smsplus-setup.is-complete > summary {
+	display: flex;
+	align-items: center;
+	gap: 8px;
+	font-weight: 600;
+	cursor: pointer;
+}
+
+.ewa-smsplus-admin .ewa-smsplus-setup.is-complete > summary .ewa-smsplus-step-num {
+	background: var(--ewa-ok);
+	color: #fff;
+}
+
+.ewa-smsplus-admin .ewa-smsplus-setup.is-complete .ewa-smsplus-steps {
+	margin-block-start: 10px;
+}
+
+.ewa-smsplus-admin .ewa-smsplus-steps {
+	display: grid;
+	grid-template-columns: repeat(6, minmax(0, 1fr));
+	gap: 8px;
+	margin: 0;
+	padding: 0;
+	list-style: none;
+}
+
+.ewa-smsplus-admin .ewa-smsplus-step a {
+	display: flex;
+	align-items: flex-start;
+	gap: 8px;
+	border-radius: 6px;
+	padding: 8px;
+	color: var(--ewa-text);
+	text-decoration: none;
+}
+
+.ewa-smsplus-admin .ewa-smsplus-step a:hover {
+	background: var(--ewa-inset);
+}
+
+.ewa-smsplus-admin .ewa-smsplus-step a:focus-visible {
+	box-shadow: 0 0 0 2px #fff, 0 0 0 4px var(--ewa-accent);
+	outline: 2px solid transparent;
+}
+
+.ewa-smsplus-admin .ewa-smsplus-step-num {
+	display: inline-flex;
+	flex: none;
+	align-items: center;
+	justify-content: center;
+	box-sizing: border-box;
+	width: 22px;
+	height: 22px;
+	border-radius: 50%;
+	background: #f0f0f1;
+	color: #3c434a;
+	font-size: 12px;
+	font-weight: 600;
+	line-height: 1;
+}
+
+.ewa-smsplus-admin .ewa-smsplus-step[data-state="done"] .ewa-smsplus-step-num {
+	background: var(--ewa-ok);
+	color: #fff;
+}
+
+.ewa-smsplus-admin .ewa-smsplus-step[data-state="current"] .ewa-smsplus-step-num {
+	background: var(--ewa-accent);
+	color: #fff;
+}
+
+.ewa-smsplus-admin .ewa-smsplus-step-text {
+	min-width: 0;
+}
+
+.ewa-smsplus-admin .ewa-smsplus-step-text strong,
+.ewa-smsplus-admin .ewa-smsplus-step-text small {
+	display: block;
+}
+
+.ewa-smsplus-admin .ewa-smsplus-step-text strong {
+	font-weight: 600;
+	line-height: 1.3;
+}
+
+.ewa-smsplus-admin .ewa-smsplus-step-text small {
+	color: var(--ewa-muted);
+	font-size: 12px;
+}
+
+/* Pickup section: five numbered cards with one shared padding. */
+.ewa-smsplus-admin .ewa-smsplus-step-card .ewa-smsplus-card-head {
+	padding-inline: 20px;
+}
+
+.ewa-smsplus-admin .ewa-smsplus-step-card .ewa-smsplus-card-head h2 {
+	display: flex;
+	align-items: center;
+	gap: 10px;
+}
+
+.ewa-smsplus-admin .ewa-smsplus-step-card .ewa-smsplus-card-head .ewa-smsplus-step-num {
+	background: var(--ewa-accent);
+	color: #fff;
+}
+
+.ewa-smsplus-admin .ewa-smsplus-step-body {
+	padding: 16px 20px;
+}
+
+.ewa-smsplus-admin .ewa-smsplus-step-body > .ewa-smsplus-setting:first-child {
+	padding-block-start: 0;
+}
+
+.ewa-smsplus-admin .ewa-smsplus-step-body > .ewa-smsplus-setting:last-child {
+	border-block-end: 0;
+	padding-block-end: 0;
+}
+
+.ewa-smsplus-admin .ewa-smsplus-optional {
+	color: var(--ewa-muted);
+	font-size: 12px;
+	font-weight: 400;
+}
+
+.ewa-smsplus-admin .ewa-smsplus-subpanel {
+	margin-block-start: 12px;
+	border-radius: 6px;
+	background: var(--ewa-inset);
+	padding: 12px 16px;
+}
+
+.ewa-smsplus-admin .ewa-smsplus-weekdays {
+	gap: 4px 16px;
+	margin-block-start: 6px;
+}
+
+.ewa-smsplus-admin .ewa-smsplus-subpanel-label {
+	margin-block-start: 12px;
+}
+
+.ewa-smsplus-admin .ewa-smsplus-subpanel textarea {
+	display: block;
+	max-width: 24em;
+	margin-block-start: 6px;
+}
+
+/* Repeat reminders: one collapsible row each, the switch lives in the summary. */
+.ewa-smsplus-admin .ewa-smsplus-repeat {
+	border-block-start: 1px solid var(--ewa-line);
+}
+
+.ewa-smsplus-admin .ewa-smsplus-step-body > .description + .ewa-smsplus-repeat {
+	margin-block-start: 8px;
+}
+
+.ewa-smsplus-admin .ewa-smsplus-repeat > summary {
+	display: flex;
+	align-items: center;
+	gap: 12px;
+	padding-block: 12px;
+	cursor: pointer;
+	list-style: none;
+}
+
+.ewa-smsplus-admin .ewa-smsplus-repeat > summary::-webkit-details-marker {
+	display: none;
+}
+
+.ewa-smsplus-admin .ewa-smsplus-repeat-title {
+	flex: 1;
+	min-width: 0;
+}
+
+.ewa-smsplus-admin .ewa-smsplus-repeat-title .description {
+	display: block;
+}
+
+.ewa-smsplus-admin .ewa-smsplus-repeat-chevron {
+	flex: none;
+	width: 8px;
+	height: 8px;
+	margin-inline-end: 4px;
+	border-inline-end: 2px solid var(--ewa-muted);
+	border-block-end: 2px solid var(--ewa-muted);
+	transform: rotate(45deg);
+}
+
+.ewa-smsplus-admin .ewa-smsplus-repeat[open] > summary .ewa-smsplus-repeat-chevron {
+	transform: rotate(-135deg);
+}
+
+.ewa-smsplus-admin .ewa-smsplus-repeat > summary:focus-visible {
+	box-shadow: 0 0 0 2px #fff, 0 0 0 4px var(--ewa-accent);
+	outline: 2px solid transparent;
+}
+
+.ewa-smsplus-admin .ewa-smsplus-repeat-body {
+	padding: 0 0 16px 48px;
+}
+
+.ewa-smsplus-admin .ewa-smsplus-repeat-body .ewa-smsplus-message {
+	margin-block-start: 10px;
+}
+
+/* Switch on: plain-language summary, then the main switch. */
+.ewa-smsplus-admin .ewa-smsplus-overview {
+	margin-block-end: 8px;
+	border-radius: 6px;
+	background: var(--ewa-info-bg);
+	padding: 12px 14px;
+	color: #0a3a5e;
+}
+
+.ewa-smsplus-admin .ewa-smsplus-overview ul {
+	margin: 6px 0 0;
+	padding-inline-start: 18px;
+	list-style: disc;
+}
+
+.ewa-smsplus-admin .ewa-smsplus-overview li {
+	margin-block-end: 2px;
+}
+
+.ewa-smsplus-admin .ewa-smsplus-go {
+	align-items: flex-start;
+	margin-block-start: 14px;
+}
+
+.ewa-smsplus-admin .ewa-smsplus-go .ewa-smsplus-switch-label {
+	display: block;
+	font-size: 14px;
+}
+
+.ewa-smsplus-admin .ewa-smsplus-go .description {
+	display: block;
+	font-weight: 400;
+}
+
+@media (max-width: 900px) {
+	.ewa-smsplus-admin .ewa-smsplus-steps {
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+	}
+
+	.ewa-smsplus-admin .ewa-smsplus-repeat-body {
+		padding-inline-start: 0;
+	}
+}
+
+/* V5 section composition. Shared surfaces stay inside the WooCommerce form. */
+.ewa-smsplus-admin .ewa-smsplus-page-head {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: 12px;
+	flex-wrap: wrap;
+	margin-block-end: 24px;
+}
+
+.ewa-smsplus-admin .ewa-smsplus-page-head :is(.ewa-smsplus-page-title, .ewa-smsplus-mode) {
+	margin: 0;
+}
+
+.ewa-smsplus-admin .ewa-smsplus-mode-icon {
+	width: 15px;
+	height: 15px;
+}
+
+.ewa-smsplus-admin .ewa-smsplus-sidebar-wizard {
+	display: flex;
+	justify-content: space-between;
+	align-items: center;
+	gap: 8px;
+}
+
+.ewa-smsplus-admin .ewa-smsplus-sidebar .ewa-smsplus-setup {
+	margin-block-start: var(--ewa-gap);
+	padding: 10px;
+}
+
+.ewa-smsplus-admin .ewa-smsplus-sidebar .ewa-smsplus-steps {
+	display: grid;
+	grid-template-columns: minmax(0, 1fr);
+	gap: 6px;
+}
+
+.ewa-smsplus-admin .ewa-smsplus-grid,
+.ewa-smsplus-admin .ewa-smsplus-pickup-steps {
+	display: grid;
+	grid-template-columns: repeat(2, minmax(0, 1fr));
+	align-items: stretch;
+	gap: var(--ewa-gap);
+	margin-block-end: var(--ewa-gap);
+}
+
+.ewa-smsplus-admin .ewa-smsplus-grid > *,
+.ewa-smsplus-admin .ewa-smsplus-pickup-steps > section {
+	min-width: 0;
+	margin: 0;
+}
+
+.ewa-smsplus-admin .ewa-smsplus-pickup-steps > section:last-child {
+	grid-column: 1 / -1;
+}
+
+.ewa-smsplus-admin .ewa-smsplus-notifications-grid {
+	align-items: start;
+}
+
+.ewa-smsplus-admin .ewa-smsplus-kpi {
+	background: var(--ewa-inset);
+	border-color: var(--ewa-line);
+}
+
+.ewa-smsplus-admin .ewa-smsplus-card-head h2 {
+	font-size: 17px;
+	line-height: 1.4;
+}
+
+
+.ewa-smsplus-admin .ewa-smsplus-card-body .form-table {
+	margin: 0;
+}
+
+.ewa-smsplus-admin :is(.ewa-smsplus-api-card, .ewa-smsplus-settings-grid) .form-table :is(th, td) {
+	display: block;
+	width: auto;
+	padding: 0 0 8px;
+}
+
+.ewa-smsplus-admin :is(.ewa-smsplus-api-card, .ewa-smsplus-settings-grid) .form-table td {
+	padding-block-end: 14px;
+}
+
+.ewa-smsplus-admin :is(.ewa-smsplus-api-card, .ewa-smsplus-settings-grid, .ewa-smsplus-test-card) :is(input:not([type="checkbox"], [type="hidden"]), textarea) {
+	width: 100%;
+	max-width: none;
+}
+
+.ewa-smsplus-admin :is(input:not([type="checkbox"], [type="hidden"]), textarea, select) {
+	border-color: var(--ewa-border);
+	border-radius: var(--ewa-control-radius);
+	min-height: 42px;
+}
+
+.ewa-smsplus-admin .button:not(.button-small) {
+	border-radius: var(--ewa-control-radius);
+	min-height: 42px;
+	padding-inline: 13px;
+	font-weight: 600;
+}
+
+.ewa-smsplus-admin .button.button-small {
+	border-radius: 6px;
+}
+
+.ewa-smsplus-admin .ewa-smsplus-api-card .ewa-smsplus-test {
+	border: 0;
+	padding: 12px 0 0;
+}
+
+.ewa-smsplus-admin .ewa-smsplus-test-card .ewa-smsplus-card-body {
+	display: flex;
+	flex-direction: column;
+	gap: 10px;
+}
+
+.ewa-smsplus-admin .ewa-smsplus-test-card .ewa-smsplus-card-body > .button {
+	margin-block-start: auto;
+}
+
+.ewa-smsplus-admin .ewa-smsplus-test-card .ewa-smsplus-inputs {
+	max-width: none;
+}
+
+.ewa-smsplus-admin .ewa-smsplus-result:empty {
+	display: none;
+}
+
+.ewa-smsplus-admin .ewa-smsplus-courier-head {
+	grid-template-rows: auto auto 1fr;
+	min-height: 150px;
+	padding: 18px;
+}
+
+.ewa-smsplus-admin .ewa-smsplus-courier-head h3 {
+	grid-column: 1;
+}
+
+.ewa-smsplus-admin .ewa-smsplus-courier-head .ewa-smsplus-switch {
+	grid-column: 2;
+	grid-row: 1;
+}
+
+.ewa-smsplus-admin .ewa-smsplus-courier-head .ewa-smsplus-pill {
+	grid-column: 1 / -1;
+	justify-self: start;
+}
+
+.ewa-smsplus-admin .ewa-smsplus-courier-head .button {
+	align-self: end;
+	justify-self: stretch;
+	text-align: center;
+}
+
+.ewa-smsplus-admin .ewa-smsplus-statline {
+	display: flex;
+	justify-content: space-between;
+	align-items: center;
+	gap: 12px;
+	padding-block: 10px;
+	border-block-end: 1px solid var(--ewa-line);
+}
+
+.ewa-smsplus-admin .ewa-smsplus-kpi {
+	display: flex;
+	flex-direction: column;
+	min-height: 145px;
+	padding: 18px 20px;
+}
+
+.ewa-smsplus-admin .ewa-smsplus-kpi dd:not(.ewa-smsplus-kpi-note) {
+	font-size: 36px;
+	color: var(--ewa-accent);
+	font-variant-numeric: tabular-nums;
+}
+
+.ewa-smsplus-admin .ewa-smsplus-charts-side > .ewa-smsplus-card {
+	height: 100%;
+}
+
+.ewa-smsplus-admin .ewa-smsplus-notifications-grid .ewa-smsplus-line {
+	grid-template-columns: 36px minmax(0, 1fr) auto;
+}
+
+.ewa-smsplus-admin .ewa-smsplus-notifications-grid .ewa-smsplus-line > :is([data-ewa-item-preview], :nth-child(4)) {
+	display: none;
+}
+
+.ewa-smsplus-admin dialog.ewa-smsplus-editor-dialog:not(:modal) {
+	position: static;
+	width: auto;
+	max-width: none;
+}
+
+.ewa-smsplus-admin dialog.ewa-smsplus-editor-dialog:modal {
+	position: fixed;
+	width: min(620px, calc(100vw - 32px));
+	max-height: 85vh;
+	margin: auto;
+	padding: 22px;
+	border: 1px solid var(--ewa-border);
+	border-radius: var(--ewa-radius);
+	background: var(--ewa-panel);
+	color: var(--ewa-text);
+}
+
+.ewa-smsplus-admin dialog.ewa-smsplus-editor-dialog::backdrop {
+	background: rgb(34 35 55 / 45%);
+}
+
+.ewa-smsplus-wizard {
+	max-width: 1230px;
+}
+
+.ewa-smsplus-wizard .ewa-smsplus-shell {
+	grid-template-columns: 246px minmax(0, 1fr);
+	gap: 18px;
+	padding: 18px;
+	background: var(--ewa-inset);
+}
+
+.ewa-smsplus-wizard .ewa-smsplus-shell > :is(.ewa-smsplus-sidebar, .ewa-smsplus-content) {
+	border: 1px solid var(--ewa-line);
+	border-radius: var(--ewa-radius);
+	background: var(--ewa-panel);
+}
+
+.ewa-smsplus-wizard .ewa-smsplus-sidebar {
+	align-self: start;
+}
+
+.ewa-smsplus-wizard .ewa-smsplus-wizard-meter {
+	width: 100%;
+	height: 7px;
+	accent-color: var(--ewa-accent);
+}
+
+.ewa-smsplus-wizard .ewa-smsplus-wizard-progress {
+	margin: 12px 0 0;
+	list-style: none;
+}
+
+.ewa-smsplus-wizard .ewa-smsplus-wizard-progress button {
+	display: flex;
+	width: 100%;
+	gap: 8px;
+	align-items: center;
+	text-align: start;
+	white-space: normal;
+	line-height: 1.25;
+}
+
+.ewa-smsplus-wizard .ewa-smsplus-wizard-progress span {
+	padding: 6px;
+	background: var(--ewa-inset);
+	border-radius: 5px;
+}
+
+.ewa-smsplus-wizard .ewa-smsplus-wizard-progress [aria-current="step"] {
+	background: #eaeaf5;
+	color: var(--ewa-accent);
+}
+
+.ewa-smsplus-wizard .ewa-smsplus-flow {
+	display: grid;
+	grid-template-columns: repeat(3, minmax(0, 1fr));
+	gap: 8px;
+	margin: var(--ewa-gap) 0 0;
+	list-style: none;
+	color: var(--ewa-accent);
+}
+
+.ewa-smsplus-wizard .ewa-smsplus-flow li {
+	display: grid;
+	justify-items: center;
+	gap: 6px;
+	overflow-wrap: anywhere;
+	padding: 10px 5px;
+	border: 1px solid var(--ewa-line);
+	border-radius: var(--ewa-control-radius);
+	background: var(--ewa-panel);
+}
+
+@media (max-width: 900px) {
+	.ewa-smsplus-admin .ewa-smsplus-content {
+		padding: 20px;
+	}
+
+	.ewa-smsplus-admin .ewa-smsplus-sidebar .ewa-smsplus-setup {
+		display: none;
+	}
+
+	.ewa-smsplus-wizard .ewa-smsplus-shell {
+		grid-template-columns: minmax(0, 1fr);
+	}
+}
+
+@media (max-width: 660px) {
+	.ewa-smsplus-admin .ewa-smsplus-header {
+		padding: 12px 16px;
+	}
+
+	.ewa-smsplus-admin .ewa-smsplus-content {
+		padding: 16px 12px;
+	}
+
+	.ewa-smsplus-admin :is(.ewa-smsplus-grid, .ewa-smsplus-pickup-steps) {
+		grid-template-columns: minmax(0, 1fr);
+	}
+
+	.ewa-smsplus-admin .ewa-smsplus-sidebar .ewa-smsplus-partners {
+		display: none;
+	}
+
+	.ewa-smsplus-admin .ewa-smsplus-kpi {
+		min-height: 130px;
+		padding: 14px;
+	}
+}
+
+.ewa-smsplus-admin .ewa-smsplus-courier-head:not(:has(input:checked)) .ewa-smsplus-courier-on,
+.ewa-smsplus-admin .ewa-smsplus-courier-head:has(input:checked) .ewa-smsplus-courier-off {
+	display: none;
+}
+
+.ewa-smsplus-admin .ewa-smsplus-integrations-primary > .ewa-smsplus-card {
+	display: flex;
+	flex-direction: column;
+}
+
+.ewa-smsplus-admin .ewa-smsplus-integrations-primary > .ewa-smsplus-card > .ewa-smsplus-card-body {
+	flex: 1;
+}
+
+.ewa-smsplus-admin .ewa-smsplus-api-card .ewa-smsplus-test select {
+	max-width: 100%;
+}
+
+.ewa-smsplus-admin .ewa-smsplus-overview-secondary {
+	margin-block-start: var(--ewa-gap);
+}
+
+.ewa-smsplus-admin :is(.ewa-smsplus-legend, .ewa-smsplus-charts) [data-series="delivered"] {
+	--ewa-series: #7c80ac;
+}
+
+.ewa-smsplus-admin :is(.ewa-smsplus-legend, .ewa-smsplus-charts) [data-series="awaiting"] {
+	--ewa-series: #8588b3;
+}
+
+.ewa-smsplus-admin :is(.ewa-smsplus-legend, .ewa-smsplus-charts) [data-series="failed"] {
+	--ewa-series: #363673;
+}
+
+.ewa-smsplus-admin,
+.ewa-smsplus-admin .ewa-smsplus-header,
+.ewa-smsplus-admin .ewa-smsplus-card-head,
+.ewa-smsplus-admin .ewa-smsplus-kpi,
+.ewa-smsplus-admin .ewa-smsplus-courier-head {
+	box-sizing: border-box;
+}
+
+.ewa-smsplus-admin .ewa-smsplus-api-card .form-table :is(tbody, tr) {
+	display: block;
+	padding: 0;
+	margin: 0;
+}
+
+.ewa-smsplus-admin .ewa-smsplus-api-card .form-table tr th .woocommerce-help-tip {
+	position: static;
+	float: none;
+	margin: 0 0 0 6px;
+	transform: none;
+}
+
+.ewa-smsplus-admin .ewa-smsplus-api-card .ewa-smsplus-test label {
+	display: block;
+	margin-block-end: 4px;
+}
+
+.ewa-smsplus-admin .ewa-smsplus-api-card .ewa-smsplus-test > .button {
+	margin-block-start: 8px;
+}
+
+.ewa-smsplus-admin .ewa-smsplus-kpi .ewa-smsplus-kpi-strip {
+	height: 6px;
+	margin: 8px 0;
+	border-radius: 2px;
+	background:
+		repeating-linear-gradient(90deg, transparent 0 calc(100% / 22 - 2px), var(--ewa-inset) calc(100% / 22 - 2px) calc(100% / 22)),
+		linear-gradient(90deg, #8588b3 var(--ewa-kpi-progress), #e1e3ef var(--ewa-kpi-progress));
+}
+
+@media (max-width: 760px) {
+	.ewa-smsplus-wizard .ewa-smsplus-wizard-progress {
+		display: grid;
+		grid-template-columns: repeat(5, minmax(0, 1fr));
+		gap: 4px;
+	}
+
+	.ewa-smsplus-wizard .ewa-smsplus-wizard-progress button {
+		display: grid;
+		justify-items: center;
+		min-width: 0;
+		min-height: 68px;
+		padding: 4px;
+		text-align: center;
+		overflow-wrap: anywhere;
+		font-size: 10px;
+	}
+}
+
+@media (max-width: 660px) {
+	.ewa-smsplus-admin .ewa-smsplus-sidebar .ewa-smsplus-nav {
+		flex-wrap: nowrap;
+		overflow-x: auto;
+	}
+
+	.ewa-smsplus-admin .ewa-smsplus-sidebar .ewa-smsplus-nav .nav-tab {
+		flex: none;
+	}
+
+	.ewa-smsplus-admin .ewa-smsplus-sidebar-wizard {
+		display: none;
+	}
+}
+
+.ewa-smsplus-admin .ewa-smsplus-sidebar .ewa-smsplus-partners {
+	border: 1px solid var(--ewa-line);
+	border-radius: var(--ewa-radius);
+	background: var(--ewa-inset);
+	padding: 12px;
+}
+
+.ewa-smsplus-admin .ewa-smsplus-sidebar .ewa-smsplus-partners h3 {
+	margin: 0;
+	color: var(--ewa-muted);
+	font-size: 11px;
+	text-transform: uppercase;
+	letter-spacing: .06em;
+}
+
+.ewa-smsplus-admin .ewa-smsplus-sidebar .ewa-smsplus-partner {
+	justify-items: center;
+	background: var(--ewa-panel);
+}
+
+.ewa-smsplus-admin .ewa-smsplus-api-help {
+	display: flex;
+	align-items: center;
+	gap: 8px;
+	border: 1px solid var(--ewa-line);
+	border-radius: var(--ewa-control-radius);
+	background: #eceef7;
+	padding: 12px;
+}
+
+.ewa-smsplus-admin .ewa-smsplus-api-mode {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	padding-block: 10px;
+	border-block-end: 1px solid var(--ewa-line);
+}
+
+.ewa-smsplus-admin .ewa-smsplus-api-mode .ewa-smsplus-switch {
+	flex-direction: row-reverse;
+	justify-content: space-between;
+	width: 100%;
+}
+
+.ewa-smsplus-admin .ewa-smsplus-api-card [data-ewa-submit] {
+	width: 100%;
+}
+
+.ewa-smsplus-wizard .ewa-smsplus-courier-grid {
+	grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+@media (max-width: 420px) {
+	.ewa-smsplus-wizard .ewa-smsplus-courier-grid {
+		grid-template-columns: minmax(0, 1fr);
+	}
 }
