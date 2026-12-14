@@ -232,6 +232,51 @@ foreach ( $stats['reasons'] as $ewa_smsplus_code => $ewa_smsplus_count ) {
 	</div>
 <?php endif; ?>
 
+<?php
+$ewa_smsplus_account = $credits['account'] ?? [];
+?>
+<div class="ewa-smsplus-credits" data-ewa-credits="<?php echo esc_attr( (string) ( $credits['state'] ?? 'test' ) ); ?>" role="status">
+	<?php if ( 'ok' === ( $credits['state'] ?? '' ) ) : ?>
+		<span class="ewa-smsplus-credits-label"><?php esc_html_e( 'SMS credits left', 'smsplus-for-woocommerce' ); ?></span>
+		<strong class="ewa-smsplus-credits-value"><?php echo esc_html( number_format_i18n( (int) $ewa_smsplus_account['credits'] ) ); ?></strong>
+		<span class="ewa-smsplus-muted">
+			<?php
+			$ewa_smsplus_credit_notes = [];
+			if ( null !== $ewa_smsplus_account['monthly_plan'] ) {
+				/* translators: %s: number of SMS credits in the monthly plan. */
+				$ewa_smsplus_credit_notes[] = sprintf( __( 'Monthly credits: %s', 'smsplus-for-woocommerce' ), number_format_i18n( (int) $ewa_smsplus_account['monthly_plan'] ) );
+			}
+			if ( null !== $ewa_smsplus_account['credits_reset_date'] ) {
+				/* translators: %s: next date credits are reset (YYYY-MM-DD). */
+				$ewa_smsplus_credit_notes[] = sprintf( __( 'Next credit reset: %s', 'smsplus-for-woocommerce' ), $ewa_smsplus_account['credits_reset_date'] );
+			}
+			if ( false === $ewa_smsplus_account['sms_enabled'] ) {
+				$ewa_smsplus_credit_notes[] = __( 'Sending is disabled in this SMSPlus account.', 'smsplus-for-woocommerce' );
+			}
+			echo esc_html( implode( ' · ', $ewa_smsplus_credit_notes ) );
+			?>
+		</span>
+	<?php elseif ( 'error' === ( $credits['state'] ?? '' ) ) : ?>
+		<span class="ewa-smsplus-credits-label"><?php esc_html_e( 'SMS credits left', 'smsplus-for-woocommerce' ); ?></span>
+		<span>
+			<?php
+			echo esc_html(
+				( $credits['code'] ?? 0 ) > 0
+					/* translators: %d: HTTP status code from SMSPlus. */
+					? sprintf( __( 'SMSPlus did not return the credit balance (HTTP %d).', 'smsplus-for-woocommerce' ), (int) $credits['code'] )
+					: __( 'WordPress could not reach SMSPlus. Try again or check the server connection.', 'smsplus-for-woocommerce' )
+			);
+			?>
+		</span>
+	<?php elseif ( 'no_key' === ( $credits['state'] ?? '' ) ) : ?>
+		<span class="ewa-smsplus-credits-label"><?php esc_html_e( 'SMS credits left', 'smsplus-for-woocommerce' ); ?></span>
+		<a href="<?php echo esc_url( $section_url( 'connections' ) ); ?>"><?php esc_html_e( 'Save the live SMSPlus API key to see your credits.', 'smsplus-for-woocommerce' ); ?></a>
+	<?php else : ?>
+		<strong class="ewa-smsplus-credits-label"><?php esc_html_e( 'Test mode', 'smsplus-for-woocommerce' ); ?></strong>
+		<span><?php esc_html_e( 'Messages are simulated. SMS credits and delivery data are real only with the live API key.', 'smsplus-for-woocommerce' ); ?></span>
+	<?php endif; ?>
+</div>
+
 <div class="ewa-smsplus-top">
 	<p class="ewa-smsplus-top-title">
 		<strong><?php esc_html_e( 'What happened to the SMS messages', 'smsplus-for-woocommerce' ); ?></strong>

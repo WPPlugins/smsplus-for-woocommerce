@@ -1125,6 +1125,31 @@
 }
 
 /* Period bar. */
+/* Overview credit line: live balance, or a test-mode note. */
+.ewa-smsplus-admin .ewa-smsplus-credits {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: baseline;
+	gap: 6px 12px;
+	margin-block-end: var(--ewa-gap);
+	border: 1px solid var(--ewa-border);
+	border-radius: var(--ewa-control-radius);
+	padding: 10px 14px;
+	background: var(--ewa-panel);
+	color: var(--ewa-text);
+}
+
+.ewa-smsplus-admin .ewa-smsplus-credits-value {
+	font-size: 22px;
+	line-height: 1.1;
+	font-variant-numeric: tabular-nums;
+}
+
+.ewa-smsplus-admin .ewa-smsplus-credits[data-ewa-credits="error"] {
+	border-color: var(--ewa-bad);
+	background: var(--ewa-bad-bg);
+}
+
 .ewa-smsplus-admin .ewa-smsplus-top {
 	display: flex;
 	flex-wrap: wrap;

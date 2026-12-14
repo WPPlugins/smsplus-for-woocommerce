@@ -71,24 +71,18 @@ final class SettingsController {
 	}
 
 
-	/** Check the configured gateway key and display credit information without sending. */
+	/** Check the live gateway key and display credit information without sending. */
 	public function test_connection(): void {
 		$this->authorize( 'ewa_smsplus_test_connection' );
 
 		$settings = $this->settings->get_settings();
-		$mode     = self::post_string( 'key_mode' );
-		$test     = match ( $mode ) {
-			'test'  => true,
-			'live'  => false,
-			default => (bool) $settings['dry_run'],
-		};
-		$draft = self::post_string( 'connection_key' );
-		$key   = '' !== $draft ? $draft : (string) $settings[ $test ? 'test_api_key' : 'api_key' ];
+		$draft    = self::post_string( 'connection_key' );
+		$key      = '' !== $draft ? $draft : (string) $settings['api_key'];
 		if ( '' === $key ) {
-			wp_send_json_error( [ 'message' => __( 'Save the SMSPlus API key for the selected mode first.', 'smsplus-for-woocommerce' ) ], 409 );
+			wp_send_json_error( [ 'message' => __( 'Save the live SMSPlus API key first.', 'smsplus-for-woocommerce' ) ], 409 );
 		}
-		if ( str_starts_with( $key, 'sk_test_' ) !== $test ) {
-			wp_send_json_error( [ 'message' => __( 'Enter the sk_test_ key in the test key field and the live key in the live key field.', 'smsplus-for-woocommerce' ) ], 400 );
+		if ( str_starts_with( $key, 'sk_test_' ) ) {
+			wp_send_json_error( [ 'message' => __( 'The connection check works only with the live key. Verify the test key with a simulated message in Test SMS.', 'smsplus-for-woocommerce' ) ], 400 );
 		}
 
 		$account = $this->sms->get_credits( $key );
@@ -107,12 +101,12 @@ final class SettingsController {
 			}
 			wp_send_json_error( [ 'message' => $message ], 502 );
 		}
-		if ( null !== $account['test_mode'] && $test !== $account['test_mode'] ) {
+		if ( true === $account['test_mode'] ) {
 			wp_send_json_error( [ 'message' => __( 'SMSPlus reported a mode that does not match the saved key.', 'smsplus-for-woocommerce' ) ], 502 );
 		}
 
 		$lines = [
-			$test ? __( 'SMSPlus connected in test mode.', 'smsplus-for-woocommerce' ) : __( 'SMSPlus connected in live mode.', 'smsplus-for-woocommerce' ),
+			__( 'SMSPlus connected in live mode.', 'smsplus-for-woocommerce' ),
 			/* translators: %s: number of remaining SMS credits. */
 			sprintf( __( 'Available credits: %s', 'smsplus-for-woocommerce' ), number_format_i18n( $account['credits'] ) ),
 		];

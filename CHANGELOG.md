@@ -7,6 +7,14 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [1.1.1] - 2026-12-14
+
+### Added
+- The Overview shows the remaining SMS credits of the live account at the top. In test mode it explains that credits and delivery data are real only with the live API key.
+
+### Fixed
+- The API connection check uses only the live key. A test key has no credit balance, so SMSPlus answered HTTP 401; the test key is verified with a simulated Test SMS instead.
+
 ## [1.1.0] - 2026-12-12
 
 ### Added

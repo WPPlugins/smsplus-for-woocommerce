@@ -26,22 +26,23 @@ use WC_Order;
 /** Renders the WooCommerce settings sections and saves the namespaced form. */
 final class SettingsPage {
 
-	private const TAB              = 'ewa_smsplus';
-	private const CAPABILITY       = 'manage_woocommerce';
-	private const FORM             = 'ewa_smsplus_admin';
-	private const NONCE_ACTION     = 'ewa_smsplus_save_settings';
-	private const NONCE_FIELD      = 'ewa_smsplus_settings_nonce';
-	private const CHECKBOXES       = [ 'dry_run', 'transliterate_latin', 'standard_reminders_enabled', 'pickup_use_courier', 'pickup_use_store_status', 'skip_closed_days' ];
-	private const STATUS_SWITCHES  = 'ewa_smsplus_status_switches';
-	private const SECTIONS         = [ 'pickup', 'notifications', 'connections', 'dashboard', 'advanced', 'wizard' ];
-	private const HISTORY_PER_PAGE = 20;
-	private const PARAM_PAGE       = 'ewa_smsplus_history_page';
-	private const PARAM_ORDER      = 'ewa_smsplus_order';
-	private const PARAM_STATUS     = 'ewa_smsplus_status';
-	private const PARAM_KIND       = 'ewa_smsplus_kind';
-	private const PARAM_PERIOD     = 'ewa_smsplus_period';
-	private const PERIODS          = [ 1, 7, 14, 30, 90 ];
-	private const DEFAULT_PERIOD   = 30;
+	private const TAB               = 'ewa_smsplus';
+	private const CAPABILITY        = 'manage_woocommerce';
+	private const FORM              = 'ewa_smsplus_admin';
+	private const NONCE_ACTION      = 'ewa_smsplus_save_settings';
+	private const NONCE_FIELD       = 'ewa_smsplus_settings_nonce';
+	private const CHECKBOXES        = [ 'dry_run', 'transliterate_latin', 'standard_reminders_enabled', 'pickup_use_courier', 'pickup_use_store_status', 'skip_closed_days' ];
+	private const STATUS_SWITCHES   = 'ewa_smsplus_status_switches';
+	private const CREDITS_TRANSIENT = 'ewa_smsplus_credits';
+	private const SECTIONS          = [ 'pickup', 'notifications', 'connections', 'dashboard', 'advanced', 'wizard' ];
+	private const HISTORY_PER_PAGE  = 20;
+	private const PARAM_PAGE        = 'ewa_smsplus_history_page';
+	private const PARAM_ORDER       = 'ewa_smsplus_order';
+	private const PARAM_STATUS      = 'ewa_smsplus_status';
+	private const PARAM_KIND        = 'ewa_smsplus_kind';
+	private const PARAM_PERIOD      = 'ewa_smsplus_period';
+	private const PERIODS           = [ 1, 7, 14, 30, 90 ];
+	private const DEFAULT_PERIOD    = 30;
 
 	/**
 	 * WooCommerce's own statuses. Any other registered status is marked as the store's own.
@@ -220,6 +221,7 @@ final class SettingsPage {
 		$history         = [];
 		$history_view    = [];
 		$stats           = [];
+		$credits         = [];
 		if ( $wizard || 'pickup' === $section || 'advanced' === $section ) {
 			$pickup = $this->pickup_view( $settings, $connected );
 		}
@@ -235,6 +237,7 @@ final class SettingsPage {
 			$stats          = $logs->dashboard_stats( $history_view['since'], (int) wp_timezone()->getOffset( current_datetime() ) );
 			$shadow         = $logs->shadow_report( $history_view['since'] );
 			$mismatches     = $this->status_mismatches();
+			$credits        = $this->credit_view( $settings );
 			add_action( 'admin_footer', [ $this, 'render_history_form' ] );
 		}
 
@@ -259,6 +262,50 @@ final class SettingsPage {
 		$form                = self::FORM;
 		unset( $settings );
 		require dirname( __DIR__, 2 ) . '/templates/admin/layout.php';
+	}
+
+	/**
+	 * Read the live account's SMS credits for the Overview, cached for five minutes.
+	 *
+	 * Test mode never calls SMSPlus: a test key has no credit balance to report.
+	 *
+	 * @param array<string, mixed> $settings Plugin settings.
+	 * @return array{state: string, account?: array<string, mixed>, code?: int}
+	 */
+	private function credit_view( array $settings ): array {
+		if ( $settings['dry_run'] ) {
+			return [ 'state' => 'test' ];
+		}
+		$key = (string) $settings['api_key'];
+		if ( '' === $key ) {
+			return [ 'state' => 'no_key' ];
+		}
+
+		$fingerprint = hash( 'sha256', $key );
+		$cached      = get_transient( self::CREDITS_TRANSIENT );
+		if ( is_array( $cached ) && ( $cached['key'] ?? null ) === $fingerprint && is_array( $cached['view'] ?? null ) ) {
+			return $cached['view'];
+		}
+
+		$account = ( new SmsPlusClient() )->get_credits( $key );
+		$view    = is_array( $account )
+			? [
+				'state'   => 'ok',
+				'account' => $account,
+			]
+			: [
+				'state' => 'error',
+				'code'  => (int) $account->get_error_data(),
+			];
+		set_transient(
+			self::CREDITS_TRANSIENT,
+			[
+				'key'  => $fingerprint,
+				'view' => $view,
+			],
+			'ok' === $view['state'] ? 5 * MINUTE_IN_SECONDS : MINUTE_IN_SECONDS
+		);
+		return $view;
 	}
 
 	/**

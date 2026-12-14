@@ -1,6 +1,6 @@
 msgid ""
 msgstr ""
-"Project-Id-Version: SMSPlus for WooCommerce 1.1.0-rc.8\n"
+"Project-Id-Version: SMSPlus for WooCommerce 1.1.1\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
@@ -1813,4 +1813,28 @@ msgstr ""
 
 #: src/Plugin.php:111
 msgid "SMSPlus Privacy Policy"
+msgstr ""
+
+#: templates/admin/api-settings.php:34
+msgid "Checks the live API key and its credits. The test key has no credits to check: verify it with a simulated message in Test SMS while test mode is on."
+msgstr ""
+
+#: src/Admin/SettingsController.php:80
+msgid "Save the live SMSPlus API key first."
+msgstr ""
+
+#: src/Admin/SettingsController.php:83
+msgid "The connection check works only with the live key. Verify the test key with a simulated message in Test SMS."
+msgstr ""
+
+#: templates/admin/tab-dashboard.php:220
+msgid "SMS credits left"
+msgstr ""
+
+#: templates/admin/tab-dashboard.php:256
+msgid "Save the live SMSPlus API key to see your credits."
+msgstr ""
+
+#: templates/admin/tab-dashboard.php:259
+msgid "Messages are simulated. SMS credits and delivery data are real only with the live API key."
 msgstr ""

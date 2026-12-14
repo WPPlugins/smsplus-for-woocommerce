@@ -29,11 +29,8 @@ defined( 'ABSPATH' ) || exit;
 	<?php endif; ?>
 
 	<div class="ewa-smsplus-test wc-settings-prevent-change-event" data-ewa-action="ewa_smsplus_test_connection">
-		<label for="ewa-smsplus-connection-mode"><?php esc_html_e( 'Key to check', 'smsplus-for-woocommerce' ); ?></label>
-		<select id="ewa-smsplus-connection-mode" class="wc-settings-prevent-change-event" data-ewa-field="key_mode">
-			<option value="test" <?php selected( $dry_run ); ?>><?php esc_html_e( 'Test API key', 'smsplus-for-woocommerce' ); ?></option>
-			<option value="live" <?php selected( ! $dry_run ); ?>><?php esc_html_e( 'Live API key', 'smsplus-for-woocommerce' ); ?></option>
-		</select>
+		<input type="hidden" data-ewa-field="key_mode" value="live">
+		<p class="description"><?php esc_html_e( 'Checks the live API key and its credits. The test key has no credits to check: verify it with a simulated message in Test SMS while test mode is on.', 'smsplus-for-woocommerce' ); ?></p>
 		<button type="button" class="button button-secondary" data-ewa-submit><?php esc_html_e( 'Test API connection', 'smsplus-for-woocommerce' ); ?></button>
 		<p class="ewa-smsplus-result" role="status" data-ewa-result></p>
 	</div>
